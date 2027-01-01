@@ -1,0 +1,19 @@
+{% assign has_features = false %}
+{% for item in block.items %}
+  {% if item.title != blank or item.text != blank %}
+    {% assign has_features = true %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+{% if has_features %}
+  <div class="starter-features starter-grid">
+    {% for item in block.items %}
+      {% if item.title != blank or item.text != blank %}
+        <article class="starter-card">
+          {% render 'partials/heading', tag: position.itemHeadingTag, text: item.title %}
+          {% if item.text != blank %}<p>{{ item.text }}</p>{% endif %}
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}

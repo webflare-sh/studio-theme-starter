@@ -72,13 +72,16 @@
 
 [data-theme="starter"] .starter-brand p,
 [data-theme="starter"] .starter-footer p {
-  margin: 0;
+  margin-block: 0;
   color: var(--wf-text-secondary);
 }
 
-[data-theme="starter"] .starter-toggle {
+[data-theme="starter"] .starter-toggle,
+[data-theme="starter"] .starter-main .starter-cta a {
+  box-sizing: border-box;
   min-block-size: 2.75rem;
-  padding: var(--wf-space-sm) var(--wf-space-md);
+  padding-block: var(--wf-space-sm);
+  padding-inline: var(--wf-space-md);
   background-color: var(--wf-action);
   color: var(--wf-on-action);
   border: 0;
@@ -159,20 +162,277 @@
   padding-block: 0;
 }
 
+/* Block rhythm and typography */
+[data-theme="starter"] .starter-main section :is(h1, h2, h3, p, ul, ol, figure, blockquote) {
+  margin-block: 0;
+  margin-inline: 0;
+}
+
 [data-theme="starter"] .starter-main :is(h1, h2, h3) {
   font-family: var(--wf-font-heading);
   line-height: 1.25;
   text-wrap: balance;
 }
 
+[data-theme="starter"] .starter-main h1 {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+}
+
+[data-theme="starter"] .starter-main h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+[data-theme="starter"] .starter-main h3,
+[data-theme="starter"] .starter-main .starter-card h2,
+[data-theme="starter"] .starter-main .starter-steps li h2 {
+  font-size: 1.25rem;
+}
+
+[data-theme="starter"] .starter-stack,
+[data-theme="starter"] .starter-prose,
+[data-theme="starter"] .starter-prose > div,
+[data-theme="starter"] .starter-hero,
+[data-theme="starter"] .starter-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--wf-space-md);
+}
+
+[data-theme="starter"] .starter-prose,
+[data-theme="starter"] .starter-intro,
+[data-theme="starter"] .starter-cta p {
+  max-inline-size: 68ch;
+}
+
+[data-theme="starter"] .starter-prose :is(ul, ol) {
+  padding-inline-start: var(--wf-space-lg);
+}
+
+[data-theme="starter"] .starter-prose li::marker,
+[data-theme="starter"] .starter-faq summary::marker {
+  color: var(--wf-primary-text);
+}
+
+/* Hero and columns keep slot order in both writing directions. */
+[data-theme="starter"] .starter-hero {
+  align-items: center;
+  padding-block: var(--wf-space-lg);
+  gap: var(--wf-space-xl);
+}
+
+[data-theme="starter"] .starter-columns {
+  align-items: start;
+  gap: 0;
+}
+
+/* Require an element in each slot. Filtered blocks can leave only whitespace. */
+[data-theme="starter"] .starter-columns:has(> :nth-child(1) > :first-child):has(> :nth-child(2) > :first-child) {
+  gap: var(--wf-space-xl);
+}
+
+@media (min-width: 48rem) {
+  [data-theme="starter"] .starter-hero.starter-split,
+  [data-theme="starter"] .starter-columns:has(> :nth-child(1) > :first-child):has(> :nth-child(2) > :first-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+[data-theme="starter"] .starter-centered {
+  text-align: center;
+}
+
+[data-theme="starter"] .starter-centered :is(.starter-stack, .starter-cta) {
+  justify-items: center;
+}
+
+[data-theme="starter"] .starter-intro {
+  color: var(--wf-text-secondary);
+  font-size: 1.25rem;
+}
+
 [data-theme="starter"] .starter-main img {
   display: block;
   max-inline-size: 100%;
   block-size: auto;
-  margin-block: var(--wf-space-md);
   border-radius: var(--wf-radius-md);
 }
 
-[data-theme="starter"] .starter-main figcaption img {
+[data-theme="starter"] .starter-image img {
+  margin-inline: auto;
+}
+
+[data-theme="starter"] .starter-image figcaption {
+  margin-block-start: var(--wf-space-sm);
+  color: var(--wf-text-secondary);
+  text-align: center;
+}
+
+[data-theme="starter"] .starter-cta {
+  justify-items: start;
+}
+
+[data-theme="starter"] .starter-cta a {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  text-align: center;
+}
+
+[data-theme="starter"] .starter-cta a:not(:hover) {
+  text-decoration: none;
+}
+
+/* Studio owns the controls inside this panel. */
+[data-theme="starter"] .starter-form {
+  box-sizing: border-box;
+  max-inline-size: 44rem;
+  padding-inline: var(--wf-space-md);
+  padding-block: var(--wf-space-md);
+  background-color: var(--wf-panel);
+  border-radius: var(--wf-radius-md);
+}
+
+/* Size cards against their available space, including inside columns. */
+[data-theme="starter"] .starter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--wf-space-md);
+  padding-inline: 0;
+}
+
+[data-theme="starter"] .starter-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wf-space-sm);
+  padding-block: var(--wf-space-lg);
+  padding-inline: var(--wf-space-lg);
+  background-color: var(--wf-panel);
+  border-radius: var(--wf-radius-md);
+}
+
+[data-theme="starter"] .starter-features .starter-card {
+  border-block-start: 0.25rem solid var(--wf-highlight);
+}
+
+[data-theme="starter"] .starter-stats .starter-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+[data-theme="starter"] .starter-value {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--wf-primary-text);
+}
+
+[data-theme="starter"] .starter-detail {
+  color: var(--wf-text-secondary);
+  font-size: 0.9375rem;
+}
+
+[data-theme="starter"] .starter-testimonials blockquote {
+  flex-grow: 1;
+  font-size: 1.125rem;
+  max-inline-size: 68ch;
+}
+
+[data-theme="starter"] .starter-testimonials figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--wf-space-sm);
+  margin-block-start: var(--wf-space-sm);
+  color: var(--wf-text-secondary);
+}
+
+[data-theme="starter"] .starter-testimonials figcaption img {
   inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+[data-theme="starter"] .starter-faq details {
+  padding-inline: var(--wf-space-md);
+  background-color: var(--wf-panel);
+  border-radius: var(--wf-radius-md);
+}
+
+[data-theme="starter"] .starter-faq summary {
+  padding-block: var(--wf-space-md);
+  font-weight: 600;
+}
+
+[data-theme="starter"] .starter-faq .starter-prose {
+  padding-block-end: var(--wf-space-md);
+}
+
+[data-theme="starter"] .starter-steps ol {
+  padding-inline: 0;
+}
+
+[data-theme="starter"] .starter-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wf-space-md);
+}
+
+[data-theme="starter"] .starter-steps li .starter-stack {
+  gap: var(--wf-space-xs);
+}
+
+[data-theme="starter"] .starter-marker {
+  box-sizing: border-box;
+  min-inline-size: 2.5rem;
+  max-inline-size: 30%;
+  padding-block: var(--wf-space-sm);
+  padding-inline: var(--wf-space-sm);
+  background-color: var(--wf-well);
+  color: var(--wf-primary-text);
+  border-radius: var(--wf-radius-md);
+  font-weight: 700;
+  text-align: center;
+}
+
+[data-theme="starter"] .starter-logos .starter-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+}
+
+[data-theme="starter"] .starter-logos li {
+  display: grid;
+  place-items: center;
+}
+
+[data-theme="starter"] .starter-logos img {
+  inline-size: 8rem;
+  block-size: 5rem;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+[data-theme="starter"] .starter-pages a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wf-space-md);
+  flex-grow: 1;
+  text-decoration: none;
+}
+
+[data-theme="starter"] .starter-pages img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+[data-theme="starter"] .starter-pages p {
+  color: var(--wf-text);
+}
+
+[data-theme="starter"] .starter-pages a :is(h2, h3, span) {
+  text-decoration: underline;
+}
+
+[data-theme="starter"] .starter-pages a span {
+  margin-block-start: auto;
+  font-weight: 600;
 }

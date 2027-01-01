@@ -1,17 +1,25 @@
 # Webflare Studio Starter
 
 Starter is a neutral Liquid theme for Webflare Studio. The theme key is `starter`.
-It uses Studio’s built-in templates for all [13 standard blocks](COMPATIBILITY.md)
-and needs no build step or theme JavaScript.
+It ships editable templates for all [13 standard blocks](COMPATIBILITY.md).
+It needs no platform block fallbacks, build step, theme JavaScript or external
+runtime dependencies.
 
 ## Getting started
 
-Use the repository root as the theme directory. With the Webflare Studio CLI
-installed, run the validator from that directory.
+Use the repository root as the theme directory. To start from a snapshot,
+copy `theme.json`, `theme.css`, the three root Liquid files and the entire
+`blocks/` and `partials/` directories into your project. Keep the MIT license
+with the project. Edit the sources directly, then run the Webflare Studio CLI
+from the directory containing `theme.json`.
 
 ```sh
-webflare-studio theme validate
+webflare-studio theme validate . --json
 ```
+
+Check that `validation.templateBlocks` lists 13 entries and
+`validation.fallbackBlocks` is empty. See [Conformance](COMPATIBILITY.md#conformance)
+for the locale checks.
 
 ## Navigation and accessibility
 
@@ -31,9 +39,15 @@ landmark on every page.
 | `theme.json` | Versions, template paths, settings and presets |
 | `shell.liquid` | Header, main sections and footer |
 | `header.liquid` | Home link, branding and responsive primary navigation |
+| `blocks/*.liquid` | One template per standard block, including hero and column slots |
+| `partials/heading.liquid` | Shared headings at the level Studio supplies |
 | `partials/language-switcher.liquid` | Published translations when a page has more than one language |
 | `footer.liquid` | Footer text, links and optional consent notice |
 | `theme.css` | Scoped styles for both text directions and color modes |
+
+Hero and column layouts stack on narrow screens. Cards, metrics and logos
+adapt to the space available inside their container. FAQs use native
+disclosures. Studio supplies the rich text, authorized media and form controls.
 
 ## Settings and presets
 

@@ -1,0 +1,17 @@
+{% assign label = block.link.label | strip %}
+{% if label == blank %}
+  {% if block.title != blank %}
+    {% assign label = block.title %}
+  {% elsif block.link.href == '#top' %}
+    {% assign label = copy.top %}
+  {% elsif block.link.href == site.settings.privacyUrl %}
+    {% assign label = copy.privacy %}
+  {% endif %}
+{% endif %}
+{% if label != blank or block.text != blank %}
+  <div class="starter-cta starter-stack">
+    {% render 'partials/heading', tag: position.headingTag, text: block.title %}
+    {% if block.text != blank %}<p>{{ block.text }}</p>{% endif %}
+    {% if label != blank %}{% wf_link block.link %}{{ label }}{% endwf_link %}{% endif %}
+  </div>
+{% endif %}

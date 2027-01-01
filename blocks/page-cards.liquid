@@ -1,0 +1,20 @@
+{% if block.items.size > 0 %}
+  <div class="starter-pages starter-stack">
+    {% render 'partials/heading', tag: position.headingTag, text: block.heading %}
+    {% if block.intro != blank %}<p class="starter-intro">{{ block.intro }}</p>{% endif %}
+    <div class="starter-grid">
+      {% for item in block.items %}
+        {% if item.title != blank and item.href %}
+          <article class="starter-card">
+            {% wf_link item %}
+              {% if item.image %}<img src="{{ item.image.src }}" alt="{{ item.image.alt }}">{% endif %}
+              {% render 'partials/heading', tag: position.itemHeadingTag, text: item.title %}
+              {% if item.text != blank %}<p>{{ item.text }}</p>{% endif %}
+              {% if item.actionLabel != blank %}<span>{{ item.actionLabel }}</span>{% endif %}
+            {% endwf_link %}
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}

@@ -1,0 +1,8 @@
+<div class="starter-columns{% if block.hasLeft and block.hasRight %} starter-split{% endif %}">
+  {% if block.hasLeft %}<div class="starter-stack">{% endif %}
+  {% wf_slot 'left' %}
+  {% if block.hasLeft %}</div>{% endif %}
+  {% if block.hasRight %}<div class="starter-stack">{% endif %}
+  {% wf_slot 'right' %}
+  {% if block.hasRight %}</div>{% endif %}
+</div>

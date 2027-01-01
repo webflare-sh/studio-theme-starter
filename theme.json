@@ -13,7 +13,23 @@
     "shell": "shell.liquid",
     "header": "header.liquid",
     "footer": "footer.liquid",
+    "blocks": {
+      "hero": "blocks/hero.liquid",
+      "columns": "blocks/columns.liquid",
+      "richText": "blocks/rich-text.liquid",
+      "image": "blocks/image.liquid",
+      "features": "blocks/features.liquid",
+      "cta": "blocks/cta.liquid",
+      "form": "blocks/form.liquid",
+      "stats": "blocks/stats.liquid",
+      "testimonials": "blocks/testimonials.liquid",
+      "faq": "blocks/faq.liquid",
+      "steps": "blocks/steps.liquid",
+      "logoCloud": "blocks/logo-cloud.liquid",
+      "pageCards": "blocks/page-cards.liquid"
+    },
     "partials": {
+      "heading": "partials/heading.liquid",
       "languageSwitcher": "partials/language-switcher.liquid"
     }
   },

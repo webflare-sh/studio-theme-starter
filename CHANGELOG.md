@@ -5,6 +5,15 @@ and [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Editable Liquid templates for all 13 standard blocks and a shared heading
+  partial. Starter now requires zero platform block fallbacks.
+- Responsive hero, column and card layouts, native FAQ disclosures and
+  scoped styles for all blocks in both text directions.
+- Local fixture checks for English, German and right-to-left Arabic, plus
+  CI checks for complete block coverage and undeclared bundle files.
+
 ## [1.0.0] - 2027-01-01
 
 ### Added

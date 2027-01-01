@@ -1,0 +1,33 @@
+{% assign has_copy = false %}
+{% if block.heading or block.intro or block.hasContent %}
+  {% assign has_copy = true %}
+{% endif %}
+{% assign layout = 'starter-hero' %}
+{% if site.branding.hero == 'center' %}
+  {% assign layout = 'starter-hero starter-centered' %}
+{% elsif position.splitLayout == false and has_copy %}
+  {% if block.hasMedia or block.canSplitHeading and block.heading %}
+    {% assign layout = 'starter-hero starter-split' %}
+  {% endif %}
+{% endif %}
+
+{% comment %}Slots always run, even when their layout wrappers are omitted.{% endcomment %}
+{% if has_copy or block.hasMedia %}
+  <div class="{{ layout }}">
+  {% if has_copy %}
+    {% unless block.canSplitHeading %}<div class="starter-stack">{% endunless %}
+    {% render 'partials/heading', tag: position.headingTag, text: block.heading %}
+    {% if block.canSplitHeading %}<div class="starter-stack">{% endif %}
+    {% if block.intro %}<p class="starter-intro">{{ block.intro }}</p>{% endif %}
+  {% endif %}
+{% endif %}
+{% wf_slot 'content' %}
+{% if has_copy or block.hasMedia %}
+  {% if has_copy %}</div>{% endif %}
+  {% if block.hasMedia %}<div class="starter-stack">{% endif %}
+{% endif %}
+{% wf_slot 'media' %}
+{% if has_copy or block.hasMedia %}
+  {% if block.hasMedia %}</div>{% endif %}
+  </div>
+{% endif %}

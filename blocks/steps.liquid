@@ -1,0 +1,16 @@
+{% if block.items.size > 0 %}
+  <div class="starter-steps starter-stack">
+    {% render 'partials/heading', tag: position.headingTag, text: block.heading %}
+    <ol class="starter-stack" role="list">
+      {% for item in block.items %}
+        <li>
+          <bdi class="starter-marker">{{ item.marker | strip | default: forloop.index }}</bdi>
+          <div class="starter-stack">
+            {% render 'partials/heading', tag: position.itemHeadingTag, text: item.title %}
+            {% if item.text != blank %}<p>{{ item.text }}</p>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+{% endif %}

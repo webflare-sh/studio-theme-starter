@@ -1,0 +1,18 @@
+{% if block.items.size > 0 %}
+  <div class="starter-logos starter-stack">
+    {% render 'partials/heading', tag: position.headingTag, text: block.heading %}
+    <ul class="starter-grid" role="list">
+      {% for item in block.items %}
+        {% if item.image.alt != blank %}
+          <li>
+            {% if item.href %}
+              {% wf_link item %}<img src="{{ item.image.src }}" alt="{{ item.image.alt }}">{% endwf_link %}
+            {% else %}
+              <img src="{{ item.image.src }}" alt="{{ item.image.alt }}">
+            {% endif %}
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
