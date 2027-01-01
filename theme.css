@@ -1,0 +1,178 @@
+[data-theme="starter"] {
+  background-color: var(--wf-surface);
+  color: var(--wf-text);
+  font-family: var(--wf-font-body), system-ui;
+}
+
+[data-theme="starter"] :is(.starter-header, .starter-main, .starter-footer) {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+[data-theme="starter"] a {
+  color: var(--wf-text);
+  text-underline-offset: 0.2em;
+}
+
+[data-theme="starter"] .starter-brand a,
+[data-theme="starter"] .starter-main a {
+  color: var(--wf-primary-text);
+}
+
+[data-theme="starter"] a:hover,
+[data-theme="starter"] nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.125em;
+}
+
+[data-theme="starter"] :focus-visible {
+  outline: 2px solid var(--wf-focus);
+  outline-offset: 3px;
+}
+
+[data-theme="starter"] .starter-header,
+[data-theme="starter"] .starter-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--wf-space-sm) var(--wf-space-lg);
+  padding-block: var(--wf-space-md);
+  padding-inline: max(var(--wf-space-md), (100% - var(--wf-content-width-wide)) / 2);
+  background-color: var(--wf-panel);
+}
+
+[data-theme="starter"] .starter-header {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+[data-theme="starter"] .starter-footer {
+  align-items: center;
+}
+
+[data-theme="starter"] .starter-brand a {
+  display: flex;
+  inline-size: fit-content;
+  align-items: center;
+  gap: var(--wf-space-sm);
+  min-block-size: 2.75rem;
+  font-family: var(--wf-font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+[data-theme="starter"] .starter-logo {
+  inline-size: auto;
+  block-size: 2.75rem;
+  max-inline-size: 8rem;
+  object-fit: contain;
+}
+
+[data-theme="starter"] .starter-brand p,
+[data-theme="starter"] .starter-footer p {
+  margin: 0;
+  color: var(--wf-text-secondary);
+}
+
+[data-theme="starter"] .starter-toggle {
+  min-block-size: 2.75rem;
+  padding: var(--wf-space-sm) var(--wf-space-md);
+  background-color: var(--wf-action);
+  color: var(--wf-on-action);
+  border: 0;
+  border-radius: var(--wf-radius-md);
+  font: inherit;
+  font-weight: 600;
+}
+
+[data-theme="starter"] nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--wf-space-md);
+}
+
+[data-theme="starter"] .starter-primary {
+  flex-direction: column;
+}
+
+[data-theme="starter"] nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
+[data-theme="starter"] nav a:not(:hover):not([aria-current="page"]) {
+  text-decoration: none;
+}
+
+[data-theme="starter"] nav a[aria-current="page"] {
+  font-weight: 600;
+}
+
+[data-theme="starter"] .starter-languages {
+  padding-inline: var(--wf-space-md);
+  background-color: var(--wf-surface);
+  border-radius: var(--wf-radius-md);
+}
+
+@media (min-width: 56rem) {
+  [data-theme="starter"] .starter-header {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  [data-theme="starter"] .starter-primary {
+    flex-direction: row;
+  }
+}
+
+[data-theme="starter"] .starter-main > h1,
+[data-theme="starter"] .starter-main > section {
+  padding-inline: max(var(--wf-space-md), (100% - var(--wf-content-width)) / 2);
+}
+
+[data-theme="starter"] .starter-main > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wf-space-lg);
+  padding-block: var(--wf-space-xl);
+  background-color: var(--wf-surface);
+  color: var(--wf-text);
+}
+
+[data-theme="starter"] .starter-main > section[data-width="large"] {
+  padding-inline: max(var(--wf-space-md), (100% - var(--wf-content-width-wide)) / 2);
+}
+
+[data-theme="starter"] .starter-main > section[data-width="full"] {
+  padding-inline: var(--wf-space-md);
+}
+
+[data-theme="starter"] .starter-main > section[data-spacing="compact"] {
+  padding-block: var(--wf-space-md);
+  gap: var(--wf-space-md);
+}
+
+[data-theme="starter"] .starter-main > section[data-spacing="none"] {
+  padding-block: 0;
+}
+
+[data-theme="starter"] .starter-main :is(h1, h2, h3) {
+  font-family: var(--wf-font-heading);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+[data-theme="starter"] .starter-main img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-block: var(--wf-space-md);
+  border-radius: var(--wf-radius-md);
+}
+
+[data-theme="starter"] .starter-main figcaption img {
+  inline-size: 3rem;
+}

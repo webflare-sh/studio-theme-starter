@@ -1,0 +1,117 @@
+{
+  "manifestVersion": 1,
+  "themeApiVersion": 1,
+  "liquidContractVersion": 1,
+  "contentApiVersion": 4,
+  "runtime": "template",
+  "key": "starter",
+  "name": "Starter",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "license": "MIT",
+  "templates": {
+    "shell": "shell.liquid",
+    "header": "header.liquid",
+    "footer": "footer.liquid",
+    "partials": {
+      "languageSwitcher": "partials/language-switcher.liquid"
+    }
+  },
+  "stylesheets": ["theme.css"],
+  "settingsSchema": [
+    {
+      "type": "group",
+      "id": "appearance",
+      "label": { "en": "Appearance", "de": "Darstellung" },
+      "fields": [
+        {
+          "type": "select",
+          "id": "colorMode",
+          "label": { "en": "Color mode", "de": "Farbmodus" },
+          "options": [
+            { "value": "light", "label": { "en": "Light", "de": "Hell" } },
+            { "value": "dark", "label": { "en": "Dark", "de": "Dunkel" } }
+          ],
+          "default": "light"
+        },
+        {
+          "type": "color",
+          "id": "primaryColor",
+          "label": { "en": "Primary color", "de": "Primärfarbe" },
+          "token": "--wf-primary",
+          "default": "#1f4e5f"
+        },
+        {
+          "type": "color",
+          "id": "accentColor",
+          "label": { "en": "Accent color", "de": "Akzentfarbe" },
+          "token": "--wf-accent",
+          "default": "#8a5a19"
+        },
+        {
+          "type": "range",
+          "id": "contentRadius",
+          "label": { "en": "Corner radius", "de": "Eckenradius" },
+          "token": "--wf-radius-md",
+          "unit": "px",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "default": 8
+        },
+        {
+          "type": "font",
+          "id": "bodyFont",
+          "label": { "en": "Body font", "de": "Textschrift" },
+          "token": "--wf-font-body",
+          "options": ["Inter", "system-ui"],
+          "default": "Inter"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "id": "branding",
+      "label": { "en": "Branding", "de": "Markenauftritt" },
+      "fields": [
+        {
+          "type": "image",
+          "id": "logo",
+          "label": { "en": "Logo", "de": "Logo" }
+        },
+        {
+          "type": "toggle",
+          "id": "showSiteName",
+          "label": { "en": "Show site name", "de": "Websitenamen anzeigen" },
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": { "en": "Tagline", "de": "Slogan" },
+          "localized": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "key": "light",
+      "label": { "en": "Light", "de": "Hell" },
+      "values": {
+        "colorMode": "light",
+        "primaryColor": "#1f4e5f",
+        "accentColor": "#8a5a19"
+      }
+    },
+    {
+      "key": "dark",
+      "label": { "en": "Dark", "de": "Dunkel" },
+      "values": {
+        "colorMode": "dark",
+        "primaryColor": "#a6cbd6",
+        "accentColor": "#e6bb80"
+      }
+    }
+  ]
+}
