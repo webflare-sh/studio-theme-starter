@@ -1,0 +1,7 @@
+{% if alternates.size > 1 %}
+  <nav class="starter-languages" aria-label="{{ label }}">
+    {% for item in alternates %}
+      {% wf_link item %}{{ item.nativeName }}{% endwf_link %}
+    {% endfor %}
+  </nav>
+{% endif %}

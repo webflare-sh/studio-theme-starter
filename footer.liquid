@@ -1,0 +1,15 @@
+<footer class="starter-footer">
+  {% if site.footer.text != blank %}
+    <p>{{ site.footer.text }}</p>
+  {% endif %}
+  {% if site.footer.links.size > 0 %}
+    <nav aria-label="{{ copy.footerNavLabel }}">
+      {% for item in site.footer.links %}
+        {% wf_link item %}{{ item.label }}{% endwf_link %}
+      {% endfor %}
+    </nav>
+  {% endif %}
+  {% if site.consent %}
+    <p><strong>{{ site.consent.title }}</strong> {{ site.consent.description }}</p>
+  {% endif %}
+</footer>

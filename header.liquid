@@ -1,0 +1,44 @@
+{% comment %}A preview may still carry settings from a different release.{% endcomment %}
+{% assign logo = nil %}
+{% assign show_site_name = true %}
+{% assign tagline = nil %}
+{% for field in settings %}
+  {% case field.first %}
+    {% when 'logo' %}{% assign logo = settings.logo %}
+    {% when 'showSiteName' %}{% assign show_site_name = settings.showSiteName %}
+    {% when 'tagline' %}{% assign tagline = settings.tagline %}
+  {% endcase %}
+{% endfor %}
+
+<header class="starter-header">
+  <div class="starter-brand">
+    {% wf_link home %}
+      {% if logo %}
+        {% assign logo_alt = '' %}
+        {% unless show_site_name %}
+          {% assign logo_alt = logo.alt | strip | default: site.settings.siteName %}
+        {% endunless %}
+        <img class="starter-logo" src="{{ logo.src }}" alt="{{ logo_alt }}">
+      {% endif %}
+      {% if show_site_name or logo == nil %}
+        <span>{{ site.settings.siteName }}</span>
+      {% endif %}
+    {% endwf_link %}
+    {% if tagline != blank %}
+      <p>{{ tagline }}</p>
+    {% endif %}
+  </div>
+  {% if site.navigation.size > 0 %}
+    <button class="starter-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="{{ copy.menuLabel }}">
+      {{ copy.menuLabel }}
+    </button>
+    <div data-menu-panel>
+      <nav class="starter-primary" aria-label="{{ copy.mainNavLabel }}">
+        {% for item in site.navigation %}
+          {% wf_link item %}{{ item.label }}{% endwf_link %}
+        {% endfor %}
+      </nav>
+    </div>
+  {% endif %}
+  {% render 'partials/language-switcher', alternates: page.alternates, label: copy.languageLabel %}
+</header>

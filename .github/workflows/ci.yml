@@ -1,0 +1,94 @@
+name: Starter checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check license, manifest and bundle files
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import re
+          from pathlib import Path
+
+          # Full MIT text including the 2027 Webflare OÜ notice, ignoring whitespace changes.
+          license_text = Path("LICENSE").read_text(encoding="utf-8")
+          normalized = " ".join(license_text.split()).encode("utf-8")
+          mit_sha256 = "55cbce3f2d8b59bfa2a7f539a64420415c08352f234fdde25da81e8ce3f87532"
+          assert hashlib.sha256(normalized).hexdigest() == mit_sha256, "Unexpected MIT license text"
+
+          manifest = json.loads(Path("theme.json").read_text(encoding="utf-8"))
+          expected = {
+              "key": "starter",
+              "license": "MIT",
+              "runtime": "template",
+              "manifestVersion": 1,
+              "themeApiVersion": 1,
+              "liquidContractVersion": 1,
+              "contentApiVersion": 4,
+              "schemaVersion": 1,
+          }
+          for key, value in expected.items():
+              actual = manifest[key]
+              assert type(actual) is type(value) and actual == value, f"Invalid {key}"
+
+          name = manifest["name"]
+          assert isinstance(name, str) and 0 < len(name) <= 80, "Invalid name"
+          assert name == name.strip() and name.isprintable(), "Expected a single-line name"
+
+          number = r"(?:0|[1-9][0-9]*)"
+          pre = rf"(?:{number}|[0-9]*[A-Za-z-][A-Za-z0-9-]*)"
+          semver = (
+              rf"{number}\.{number}\.{number}"
+              rf"(?:-{pre}(?:\.{pre})*)?"
+              r"(?:\+[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*)?"
+          )
+          version = manifest["version"]
+          assert isinstance(version, str) and len(version) <= 128, "Invalid version"
+          assert re.fullmatch(semver, version), "Expected a semantic version"
+
+          # Studio accepts bundle-relative Liquid paths and root-level stylesheets.
+          liquid = r"(?:[\w-]+/)*[\w-]+\.liquid"
+          stylesheet = r"[\w-]+\.css"
+          declared = set()
+
+          def check_file(name, pattern):
+              assert isinstance(name, str) and re.fullmatch(pattern, name, re.ASCII), f"Invalid path: {name}"
+              assert name.lower() not in declared, f"Duplicate bundle path: {name}"
+              declared.add(name.lower())
+              assert Path(name).is_file(), f"Missing file: {name}"
+
+          templates = manifest["templates"]
+          assert {"shell", "header", "footer", "partials"} <= templates.keys()
+          assert "languageSwitcher" in templates["partials"]
+          for key, entry in templates.items():
+              paths = entry.values() if key in ("partials", "blocks") else [entry]
+              for name in paths:
+                  check_file(name, liquid)
+          stylesheets = manifest["stylesheets"]
+          assert isinstance(stylesheets, list) and stylesheets, "Missing stylesheets"
+          for name in stylesheets:
+              check_file(name, stylesheet)
+
+          for path in Path(".").rglob("*"):
+              if ".git" in path.parts:
+                  continue
+              assert not path.is_symlink(), f"Forbidden symlink: {path}"
+              if path.is_dir():
+                  continue
+              name = path.name.lower()
+              if name.endswith((".js", ".mjs", ".cjs", ".env")) or name.startswith(".env."):
+                  raise SystemExit(f"Forbidden file: {path}")
+          PY
