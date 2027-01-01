@@ -1,0 +1,7 @@
+{% if text != blank %}
+  {% case tag %}
+    {% when 'h1' %}<h1>{{ text }}</h1>
+    {% when 'h3' %}<h3>{{ text }}</h3>
+    {% else %}<h2>{{ text }}</h2>
+  {% endcase %}
+{% endif %}

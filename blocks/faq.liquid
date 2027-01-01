@@ -1,0 +1,11 @@
+{% if block.items.size > 0 %}
+  <div class="starter-faq starter-stack">
+    {% render 'partials/heading', tag: position.headingTag, text: block.heading %}
+    {% for item in block.items %}
+      <details>
+        <summary>{{ item.question }}</summary>
+        <div class="starter-prose">{% wf_richtext %}</div>
+      </details>
+    {% endfor %}
+  </div>
+{% endif %}

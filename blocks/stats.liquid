@@ -1,0 +1,14 @@
+{% if block.items.size > 0 %}
+  <div class="starter-stats starter-stack">
+    {% render 'partials/heading', tag: position.headingTag, text: block.heading %}
+    <ul class="starter-grid" role="list">
+      {% for item in block.items %}
+        <li class="starter-card">
+          <strong class="starter-value"><bdi>{{ item.value }}</bdi></strong>
+          <span>{{ item.label }}</span>
+          {% if item.detail != blank %}<small class="starter-detail">{{ item.detail }}</small>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}

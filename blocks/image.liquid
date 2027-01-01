@@ -1,0 +1,9 @@
+<figure class="starter-image">
+  <img src="{{ block.src }}" alt="{{ block.alt }}">
+  {% comment %}Content API v4 does not guarantee a caption property.{% endcomment %}
+  {% for field in block %}
+    {% if field.first == 'caption' and field.last != blank %}
+      <figcaption>{{ field.last }}</figcaption>
+    {% endif %}
+  {% endfor %}
+</figure>
